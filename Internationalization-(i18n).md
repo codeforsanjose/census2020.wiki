@@ -70,5 +70,21 @@ This allows the extraction script to pull the default message. The same goes for
       <a href="http://www.shrugguy.com/">¯\_(ツ)_/¯</a>
     ),
   }}
-/>
+/>`
 ```
+
+# Extraction
+
+In order to get the messages to translate, we use [a script](https://github.com/codeforsanjose/census2020/blob/master/i18n/extract-strings.js) that inspects each source file and pulls the `defaultMessage`s out, and dumps them into JSON files under [i18n/translations](https://github.com/codeforsanjose/census2020/tree/master/i18n/translations). The script uses the `react-intl` library to pull out the messages, so fortunately we don't have to worry about parsing the source files.
+
+The extraction script creates or updates a translation file for each of the [supported locales](https://github.com/codeforsanjose/census2020/blob/master/i18n/supported-locales.js) and ensures that each of them contains an entry for each message extracted from the app's source files, and clears out existing messages if the English message has changed--so that we don't have a situation where the English text and the Spanish text (for example) are out of sync.
+
+## Validation
+
+There is also [a script](https://github.com/codeforsanjose/census2020/blob/master/i18n/check-translations.js) for validating translations; this will make sure that every message in the app is represented in the translation files, and exit with an error and some (hopefully) useful messages if there's anything amiss.
+
+# Process
+
+When you make a change to any message in the app, you should run `npm run i18n:extract`. This will update the translation files, which should then be passed to the translators to provide non-English translations.
+
+The validation script (`npm run i18n:check`) is not used automatically yet; it probably should be used in some sort of pre-release process, but for now (like the extraction script) is only run manually when someone needs to/remembers to.
